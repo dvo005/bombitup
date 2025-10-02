@@ -154,48 +154,39 @@ public class MainActivity extends AppCompatActivity {
         textView=(TextView) findViewById(R.id.editText);
         count = (TextView) findViewById(R.id.editText2);
         output=(TextView) findViewById(R.id.textView);
-        String countstr = count.getText().toString();
-        int countint = Integer.parseInt(countstr);
-        if(!this.isInternetAvailable())
-        {
+
+        if (!isInternetAvailable()) {
             output.setText("Internet Not Connected");
+            return;
         }
-        else {
 
+        String phoneStr = textView.getText().toString();
+        String countStr = count.getText().toString();
 
-        if(textView.getText().toString().equals("")&&count.getText().toString().equals(""))
-    {
-        output.setText("Please enter the number");
-    }
-    else {
-            for (int i = 1; i <= countint; i++) {
-                if (i % 2 == 0) {
-                    Handler handler = new Handler();
-                    handler.postDelayed(new Runnable() {
-                        public void run() {
+        if (!ValidationUtils.isInputValid(phoneStr, countStr)) {
+            output.setText("Please enter the number and count");
+            return;
+        }
 
-                            sendrequest();
+        int countint = Integer.parseInt(countStr);
 
-                        }
-                    }, 2000 * i);
-                } else {
-                    Handler handler = new Handler();
-                    handler.postDelayed(new Runnable() {
-                        public void run() {
-
-                            hindustan();
-
-                        }
-                    }, 2000 * i);
-
-                }
-
-                Toast toast = Toast.makeText(MainActivity.this, "TIP: Try To Send less that 20 SMS at a time", Toast.LENGTH_SHORT);
-                toast.show();
-
-
+        for (int i = 1; i <= countint; i++) {
+            if (i % 2 == 0) {
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    public void run() {
+                        sendrequest();
+                    }
+                }, 2000 * i);
+            } else {
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    public void run() {
+                        hindustan();
+                    }
+                }, 2000 * i);
             }
-        }
+            Toast.makeText(MainActivity.this, "TIP: Try To Send less that 20 SMS at a time", Toast.LENGTH_SHORT).show();
         }
     }
 public void protect(View view)
